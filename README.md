@@ -17,21 +17,21 @@ I installed [the PTM7950 pads I bought](https://www.amazon.ca/dp/B0CQ7F829H) on 
 
 ## Geekbench 7 results
 
-All CPU runs used the same laptop and Linux x64. PTM7950 stayed installed from the second row onward. Labels identify the recorded changes. Unspecified settings may differ between runs.
+All CPU runs used the same laptop and Linux x64. PTM7950 was installed for every run except the original. Results are sorted by multi-core score, highest first. Labels identify the recorded changes. Unspecified settings may differ between runs.
 
 | CPU result | Configuration | Single-core | Multi-core |
 |---|---|---:|---:|
-| [1149749](https://browser.geekbench.com/v7/cpu/1149749) | Original, before PTM7950 | 2681 | 16739 |
-| [1150105](https://browser.geekbench.com/v7/cpu/1150105) | PTM7950, performance profile, powersave governor | 2761 | 19932 |
-| [1150191](https://browser.geekbench.com/v7/cpu/1150191) | Balanced profile | 2005 | 18085 |
-| [1150223](https://browser.geekbench.com/v7/cpu/1150223) | Performance governor | 2823 | 20276 |
-| [1200525](https://browser.geekbench.com/v7/cpu/1200525) | −10 mV | 2792 | 19944 |
-| [1200584](https://browser.geekbench.com/v7/cpu/1200584) | 0 mV, balanced profile | 2005 | 17937 |
-| [1200618](https://browser.geekbench.com/v7/cpu/1200618) | 0 mV, comparison run | 2792 | 19793 |
-| [1200668](https://browser.geekbench.com/v7/cpu/1200668) | −20 mV | 2803 | 20027 |
-| [1200770](https://browser.geekbench.com/v7/cpu/1200770) | −30 mV, stock fan | 2755 | 20335 |
-| [1200857](https://browser.geekbench.com/v7/cpu/1200857) | −30 mV, custom fan | 2811 | 20349 |
 | [1200962](https://browser.geekbench.com/v7/cpu/1200962) | −40 mV, custom fan | 2808 | 20515 |
+| [1200857](https://browser.geekbench.com/v7/cpu/1200857) | −30 mV, custom fan | 2811 | 20349 |
+| [1200770](https://browser.geekbench.com/v7/cpu/1200770) | −30 mV, stock fan | 2755 | 20335 |
+| [1150223](https://browser.geekbench.com/v7/cpu/1150223) | Performance governor | 2823 | 20276 |
+| [1200668](https://browser.geekbench.com/v7/cpu/1200668) | −20 mV | 2803 | 20027 |
+| [1200525](https://browser.geekbench.com/v7/cpu/1200525) | −10 mV | 2792 | 19944 |
+| [1150105](https://browser.geekbench.com/v7/cpu/1150105) | PTM7950, performance profile, powersave governor | 2761 | 19932 |
+| [1200618](https://browser.geekbench.com/v7/cpu/1200618) | 0 mV, comparison run | 2792 | 19793 |
+| [1150191](https://browser.geekbench.com/v7/cpu/1150191) | Balanced profile | 2005 | 18085 |
+| [1200584](https://browser.geekbench.com/v7/cpu/1200584) | 0 mV, balanced profile | 2005 | 17937 |
+| [1149749](https://browser.geekbench.com/v7/cpu/1149749) | Original, before PTM7950 | 2681 | 16739 |
 
 The final run gained **4.74% single-core** over the original and **0.57%** over the evening's 0 mV comparison. Multi-core Clang rose from 31,199 to 32,474 against that same 0 mV run. The highest single-core score, 2,823, came earlier with the performance governor. Cooling, profile, governor and fan settings varied, so the overall gain cannot be attributed to undervolting alone.
 
