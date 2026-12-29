@@ -121,6 +121,17 @@ I installed [ThinkUtils from the AUR](https://aur.archlinux.org/packages/thinkut
 
 Verify the app starts as intended and that the fans return to firmware AUTO control if it stops.
 
+To open ThinkUtils automatically when the graphical session starts, install the included user service from this repository:
+
+```sh
+mkdir -p ~/.config/systemd/user
+cp thinkutils.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable thinkutils.service
+```
+
+It starts on the next graphical login. To start it in the current session, use `systemctl --user start thinkutils.service`; avoid starting a second instance if ThinkUtils is already open. This service launches the desktop app and does not itself configure a fan curve. Confirm the saved curve is enabled in ThinkUtils and check that it takes effect after login.
+
 The [thinkpad_acpi driver](https://docs.kernel.org/admin-guide/laptops/thinkpad-acpi.html) needs fan control explicitly enabled. My temporary reload reset the platform profile from performance to balanced.
 
 ```sh
