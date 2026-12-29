@@ -111,7 +111,13 @@ Firmware Configuration ended at **Test**, apparently the default in the [P16 Gen
 
 <a id="fans-and-power"></a>
 
-I installed [ThinkUtils from the AUR](https://aur.archlinux.org/packages/thinkutils) ([upstream](https://github.com/vietanhdev/ThinkUtils)). My custom curve reached full speed around 78 °C. I didn't record the intermediate points. Verify the app starts as intended and that the fans return to firmware AUTO control if it stops.
+I installed [ThinkUtils from the AUR](https://aur.archlinux.org/packages/thinkutils) ([upstream](https://github.com/vietanhdev/ThinkUtils)) and set a custom temperature curve. The screenshot shows fan levels of 0 at 40 °C, 1 at 50 °C, 3 at 60 °C, 5 at 70 °C, and 7 at approximately 77–78 °C. These are fan levels shown by ThinkUtils, not percentages; the app also displays a separate Full Speed mode.
+
+![ThinkUtils fan curve with temperature points and fan levels](images/thinkutils-fan-curve.png)
+
+*The custom curve in ThinkUtils, with the CPU at 52 °C and the fans at level 1 when captured.*
+
+Verify the app starts as intended and that the fans return to firmware AUTO control if it stops.
 
 The [thinkpad_acpi driver](https://docs.kernel.org/admin-guide/laptops/thinkpad-acpi.html) needs fan control explicitly enabled. My temporary reload reset the platform profile from performance to balanced.
 
