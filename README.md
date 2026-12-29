@@ -1,23 +1,20 @@
-# ThinkPad P16 Gen 2 undervolting and cooling
+# Tuning the ThinkPad P16 Gen 2: cooling, undervolting, and an ICCMAX surprise
 
-My best Geekbench 7 multi-core run scored **20,515** with PTM7950, a **−40 mV P-core offset in BIOS** and a custom fan curve. That's **22.56%** above the original 16,739 and **3.65%** above the same evening's 0 mV run. The CPU still reached 100 °C. Completing Geekbench doesn't establish long-term stability.
+I started this experiment looking for better sustained performance from my ThinkPad P16 Gen 2. After replacing the thermal interface material, experimenting with a BIOS voltage offset, and adjusting the fan curve, my best Geekbench 7 multi-core run reached **20,515**. That was **22.56%** above my original 16,739 and **3.65%** above a 0 mV comparison run from the same evening.
 
-The biggest obstacle came before tuning the voltage. Enabling overclocking left both current limits at **1 A**. [Restoring the original limits](#recovering-from-low-clocks) brought normal clocks back.
+The result came with two important caveats: the CPU still reached 100 °C, and completing Geekbench does not establish long-term stability. The biggest surprise came before I could tune the voltage at all: enabling overclocking left both current limits at **1 A**, and the CPU slowed dramatically. [Restoring the original limits](#recovering-from-low-clocks) brought normal clocks back.
 
 [Results](#geekbench-7-results) · [Advanced BIOS](#advanced-bios-via-usb) · [BIOS settings](#bios-settings) · [Fans and power](#fans-and-power) · [Thermal logs](#thermal-logs)
 
-## Test machine and cooling
+## The laptop and the first cooling change
 
-- Lenovo ThinkPad P16 Gen 2, type/model `21FBS7RV00`, running CachyOS Linux x64
-- Intel Core i9-13980HX with 8 P-cores and 16 E-cores, 24 cores and 32 threads
-- NVIDIA RTX 3500 Ada and 64 GB RAM
-- Earlier BIOS reading `N3TET64W (2.00)`. The version for the final runs is unconfirmed.
+The machine is a Lenovo ThinkPad P16 Gen 2, type/model `21FBS7RV00`, running CachyOS Linux x64. It has an Intel Core i9-13980HX with 8 P-cores and 16 E-cores (24 cores and 32 threads), an NVIDIA RTX 3500 Ada, and 64 GB of RAM. An earlier BIOS reading was `N3TET64W (2.00)`; I didn't confirm the version used for the final runs.
 
-I installed [the PTM7950 pads I bought](https://www.amazon.ca/dp/B0CQ7F829H) on both the CPU and GPU. I haven't independently verified authenticity. The first CPU run after installation went from 2,681 / 16,739 to 2,761 / 19,932. Separately, the first post-installation CUDA score was 159,901, up from 155,177 (+3.0%).
+My first change was to install [the PTM7950 pads I bought](https://www.amazon.ca/dp/B0CQ7F829H) on both the CPU and GPU. I haven't independently verified their authenticity. The first CPU run after installation scored 2,761 single-core and 19,932 multi-core, compared with 2,681 and 16,739 before the change. Separately, the first post-installation CUDA score was 159,901, up from 155,177 (+3.0%). Other settings varied between runs, so these comparisons don't isolate the effect of the pads.
 
 ## Geekbench 7 results
 
-All CPU runs used the same laptop and Linux x64. PTM7950 was installed for every run except the original. Results are sorted by multi-core score, highest first. Labels identify the recorded changes. Unspecified settings may differ between runs.
+I continued with changes to the platform profile, governor, voltage offset, and fan curve. The table collects all of the Geekbench 7 CPU results, sorted by multi-core score, highest first. All runs used the same laptop and Linux x64, and PTM7950 was installed for every run except the original. Labels identify the recorded changes; unspecified settings may differ between runs.
 
 | CPU result | Configuration | Single-core | Multi-core |
 |---|---|---:|---:|
@@ -35,7 +32,11 @@ All CPU runs used the same laptop and Linux x64. PTM7950 was installed for every
 
 The final run gained **4.74% single-core** over the original and **0.57%** over the evening's 0 mV comparison. Multi-core Clang rose from 31,199 to 32,474 against that same 0 mV run. The highest single-core score, 2,823, came earlier with the performance governor. Cooling, profile, governor and fan settings varied, so the overall gain cannot be attributed to undervolting alone.
 
-## Advanced BIOS via USB
+## Getting into the advanced BIOS
+
+The voltage settings I used were in the advanced BIOS menu. I followed the USB approach described below for this P16 Gen 2; firmware revisions can behave differently.
+
+<a id="advanced-bios-via-usb"></a>
 
 > [!WARNING]
 > Formatting erases the selected drive. Choosing the wrong device can destroy your operating system and data. Firmware changes can prevent booting. Back up your data, record the original settings and current limits, and plan for firmware recovery before experimenting. Stop if you cannot identify the drive or recover the machine.
@@ -47,9 +48,11 @@ The [original ThinkPad-Forum guide](https://thinkpad-forum.de/threads/wie-man-in
 3. On that same device, write one byte `0x7a` at decimal offset **10** and one byte `0xf0` at decimal offset **21**, counting from zero. The guide uses `dd` with `bs=1`, the corresponding `seek` value and `conv=notrunc`. Flush writes with `sync`.
 4. Leave the prepared USB stick connected and restart. Press **F1** for setup, then promptly press **left Shift + left Ctrl** together, repeating if needed. Look for **Advanced** in setup.
 
-## Recovering from low clocks
+## The 1 A current limit and the way back
 
-With overclocking enabled, all cores slowed to about 400–800 MHz at nearly 100% load while the CPU was only 40–50 °C. Switching to the performance governor didn't help. Turbo requests and HWP looked normal, PL1 and PL2 both read 157 W, and `IA32_THERM_STATUS` showed `0x3000` in the low bits, consistent with electrical current limiting.
+<a id="recovering-from-low-clocks"></a>
+
+Once I enabled overclocking, all cores slowed to about 400–800 MHz at nearly 100% load, even though the CPU was only 40–50 °C. Switching to the performance governor didn't help. Turbo requests and HWP looked normal, PL1 and PL2 both read 157 W, and `IA32_THERM_STATUS` showed `0x3000` in the low bits, consistent with electrical current limiting.
 
 I opened **Advanced → Intel Advanced Menu → OverClocking Performance Menu → VR ICCMAX Current Override**. BIOS help gives a range of 4–2047 in quarter-amp units. Divide by four to get amps. For example, 4 means 1 A and 400 means 100 A.
 
@@ -68,9 +71,11 @@ Under all-core stress I then saw roughly 3.3 GHz on P-cores and 2.8 GHz on E-cor
 
 [valvix reported the same symptom in post #86](https://thinkpad-forum.de/threads/wie-man-ins-advanced-men%C3%BC-der-neueren-thinkpad-generationen-ab-plattform-t490-gelangt-undervolting.247917/post-2496464) and recovered with a BIOS reset. If setup is reachable, **F9** to load defaults followed by **F10** to save may help. This can reset unrelated boot settings and recovery isn't guaranteed. See also [Intel's current/EDP guidance](https://www.intel.com/content/www/us/en/support/articles/000039154/processors.html) and [processor datasheet, Table 78](https://cdrdv2-public.intel.com/743844/743844-015.pdf).
 
-## BIOS settings
+## Applying the undervolt
 
-I applied every offset in BIOS. Neither `intel-undervolt` nor `undervolt-go` could apply it from Linux. They could read it back. A BIOS setting of −10 mV read as −9.77 mV on the core and reverting to zero read as 0 mV.
+<a id="bios-settings"></a>
+
+With normal clocks restored, I could experiment with the voltage offset. I applied every offset in BIOS: neither `intel-undervolt` nor `undervolt-go` could apply it from Linux, although they could read it back. A BIOS setting of −10 mV read as −9.77 mV on the core, and reverting to zero read as 0 mV. These were the final settings on my laptop:
 
 | Menu | Setting | Final value on this laptop |
 |---|---|---|
@@ -86,7 +91,9 @@ I disabled Undervolt Protection earlier and re-enabled it for BIOS experimentati
 
 Firmware Configuration ended at **Test**, apparently the default in the [P16 Gen 2 setup dump discussed on Win-Raid](https://winraid.level1techs.com/t/request-lenovo-p16-g2-unlock-mod/98937). I would leave this setting alone.
 
-## Fans and power
+## Tuning the fans and power profile
+
+<a id="fans-and-power"></a>
 
 I installed [ThinkUtils from the AUR](https://aur.archlinux.org/packages/thinkutils) ([upstream](https://github.com/vietanhdev/ThinkUtils)). My custom curve reached full speed around 78 °C. I didn't record the intermediate points. Verify the app starts as intended and that the fans return to firmware AUTO control if it stops.
 
@@ -122,7 +129,9 @@ cat /sys/devices/system/cpu/intel_pstate/max_perf_pct
 
 I saw `performance` for the platform profile, `powersave` for the governor, `performance` for energy performance preference (EPP) and `100` for max_perf_pct. The performance governor was a separate test.
 
-## Thermal logs
+## What the thermal logs showed
+
+<a id="thermal-logs"></a>
 
 s-tui sampled about every two seconds. Each row covers one run including idle intervals. Average CPU usage was about 8.8–8.9% across the December 29 logs. I removed the last 35 seconds from the −30 mV custom fan log for a comparable window. Dashes indicate missing summaries.
 
@@ -145,3 +154,5 @@ s-tui sampled about every two seconds. Each row covers one run including idle in
 | Dec 29, −40 mV custom fan | 33.1 | 138.8 | 3410 / 2962 | 5163 / 4322 |
 
 At −30 mV the custom curve coincided with fewer 100 °C readings (7 of 117 versus 15 of 117) and faster fans. Every run still peaked at 100 °C. There was no matching 0 mV thermal log. Samples within a run are correlated, and changing fan curves and profiles makes it hard to separate their effects from voltage changes.
+
+For my machine, the experiments produced a higher benchmark score and uncovered a current-limit setting worth checking before pursuing an undervolt. They are observations from individual runs, not a stability certification or a set of universal settings. The current limits in particular came from this laptop's own stock readings.
