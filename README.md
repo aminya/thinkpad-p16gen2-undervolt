@@ -1,6 +1,6 @@
-# Tuning the ThinkPad P16 Gen 2: cooling, undervolting, and an ICCMAX surprise
+# Unlocking ThinkPad Performance: a 23% Geekbench Gain
 
-I started this experiment looking for better sustained performance from my ThinkPad P16 Gen 2. After replacing the thermal interface material, experimenting with a BIOS voltage offset, and adjusting the fan curve, my best Geekbench 7 multi-core run reached **20,515**. That was **22.56%** above my original 16,739 and **3.65%** above a 0 mV comparison run from the same evening.
+I gained **3,847 points—nearly 23%—in Geekbench 7 multi-core** on my ThinkPad P16 Gen 2: from 16,739 to **20,586**. The journey involved replacing the thermal interface material, applying a −50 mV BIOS offset, and tuning the fan curve. The best run was also **4.01%** above a 0 mV comparison from the same evening.
 
 The result came with two important caveats: the CPU still reached 100 °C, and completing Geekbench does not establish long-term stability. The biggest surprise came before I could tune the voltage at all: enabling overclocking left both current limits at **1 A**, and the CPU slowed dramatically. [Restoring the original limits](#recovering-from-low-clocks) brought normal clocks back.
 
@@ -34,10 +34,12 @@ I continued with changes to the platform profile, governor, voltage offset, and 
 
 | CPU result | Configuration | Single-core | Multi-core |
 |---|---|---:|---:|
+| [1201252](https://browser.geekbench.com/v7/cpu/1201252) | −50 mV, fan | 2805 | 20586 |
 | [1200962](https://browser.geekbench.com/v7/cpu/1200962) | −40 mV, custom fan | 2808 | 20515 |
 | [1200857](https://browser.geekbench.com/v7/cpu/1200857) | −30 mV, custom fan | 2811 | 20349 |
 | [1200770](https://browser.geekbench.com/v7/cpu/1200770) | −30 mV, stock fan | 2755 | 20335 |
 | [1150223](https://browser.geekbench.com/v7/cpu/1150223) | Performance governor | 2823 | 20276 |
+| [1201230](https://browser.geekbench.com/v7/cpu/1201230) | −50 mV | 2806 | 20196 |
 | [1200668](https://browser.geekbench.com/v7/cpu/1200668) | −20 mV | 2803 | 20027 |
 | [1200525](https://browser.geekbench.com/v7/cpu/1200525) | −10 mV | 2792 | 19944 |
 | [1150105](https://browser.geekbench.com/v7/cpu/1150105) | PTM7950, performance profile, powersave governor | 2761 | 19932 |
@@ -46,7 +48,7 @@ I continued with changes to the platform profile, governor, voltage offset, and 
 | [1200584](https://browser.geekbench.com/v7/cpu/1200584) | 0 mV, balanced profile | 2005 | 17937 |
 | [1149749](https://browser.geekbench.com/v7/cpu/1149749) | Original, before PTM7950 | 2681 | 16739 |
 
-The final run gained **4.74% single-core** over the original and **0.57%** over the evening's 0 mV comparison. Multi-core Clang rose from 31,199 to 32,474 against that same 0 mV run. The highest single-core score, 2,823, came earlier with the performance governor. Cooling, profile, governor and fan settings varied, so the overall gain cannot be attributed to undervolting alone.
+The best multi-core run scored **2,805 single-core**, compared with 2,681 originally and 2,792 in the evening's 0 mV comparison. In the earlier −40 mV run, multi-core Clang rose from 31,199 to 32,474 against that same 0 mV run. The highest single-core score, 2,823, came earlier with the performance governor. I am staying at −50 mV; completing these runs does not establish long-term stability.
 
 ## Getting into the advanced BIOS
 
@@ -98,7 +100,7 @@ With normal clocks restored, I could experiment with the voltage offset. I appli
 | OverClocking Performance Menu | Overclocking | Enabled |
 | Processor | Core Voltage Mode | Adaptive |
 | Processor | VF Configuration Scope | All-core |
-| Processor | P-core Voltage Offset | 40 |
+| Processor | P-core Voltage Offset | 50 |
 | Processor | Offset Prefix | − |
 | VR ICCMAX Current Override | IA ICC Max Override | 860 (215 A) |
 | VR ICCMAX Current Override | GT ICC Max Override | 120 (30 A) |
@@ -155,7 +157,7 @@ I saw `performance` for the platform profile, `powersave` for the governor, `per
 
 <a id="thermal-logs"></a>
 
-s-tui sampled about every two seconds. Each row covers one run including idle intervals. Average CPU usage was about 8.8–8.9% across the December 29 logs. I removed the last 35 seconds from the −30 mV custom fan log for a comparable window. Dashes indicate missing summaries.
+s-tui sampled about every two seconds. Each row covers one run including idle intervals. Average CPU usage was about 8.8–8.9% across the earlier December 29 logs. I removed the last 35 seconds from the −30 mV custom fan log for a comparable window. The two new −50 mV logs are shown by start time: their correspondence to the benchmark runs has not been independently confirmed. Dashes indicate missing summaries.
 
 | Run after PTM7950 | Seconds | Samples | Mean °C | p90 °C | Peak °C | ≥95 °C samples | 100 °C samples |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -165,6 +167,8 @@ s-tui sampled about every two seconds. Each row covers one run including idle in
 | Dec 29, −30 mV stock fan | 238 | 117 | 70.4 | 100 | 100 | 26 | 15 |
 | Dec 29, −30 mV custom fan | 238 | 117 | 70.1 | 99 | 100 | 18 | 7 |
 | Dec 29, −40 mV custom fan | 234 | 115 | 68.5 | 99 | 100 | 20 | 7 |
+| Dec 29, −50 mV, log 03:23:55 | 258 | 127 | 68.1 | 95 | 100 | 14 | 7 |
+| Dec 29, −50 mV, log 03:29:33 | 233 | 115 | 68.7 | 99 | 100 | 23 | 11 |
 
 | Run | Mean package W | Peak package W | Mean fans 1 / 2 RPM | Peak fans 1 / 2 RPM |
 |---|---:|---:|---:|---:|
@@ -174,6 +178,8 @@ s-tui sampled about every two seconds. Each row covers one run including idle in
 | Dec 29, −30 mV stock fan | 32.2 | 141.4 | 3005 / 2715 | — |
 | Dec 29, −30 mV custom fan | 32.7 | 147.0 | 3360 / 2921 | 4792 / 3963 |
 | Dec 29, −40 mV custom fan | 33.1 | 138.8 | 3410 / 2962 | 5163 / 4322 |
+| Dec 29, −50 mV, log 03:23:55 | 30.7 | 131.9 | 2666 / 2437 | 3537 / 3161 |
+| Dec 29, −50 mV, log 03:29:33 | 32.8 | 133.2 | 3559 / 3059 | 5128 / 4846 |
 
 At −30 mV the custom curve coincided with fewer 100 °C readings (7 of 117 versus 15 of 117) and faster fans. Every run still peaked at 100 °C. There was no matching 0 mV thermal log. Samples within a run are correlated, and changing fan curves and profiles makes it hard to separate their effects from voltage changes.
 
