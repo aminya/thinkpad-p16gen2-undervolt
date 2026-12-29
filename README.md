@@ -138,7 +138,7 @@ The [thinkpad_acpi driver](https://docs.kernel.org/admin-guide/laptops/thinkpad-
 sudo rmmod thinkpad_acpi && sudo modprobe thinkpad_acpi fan_control=1
 ```
 
-For persistence, add this line to `/etc/modprobe.d/thinkpad_acpi.conf`, preserving existing options, then reboot.
+For persistence, run `./scripts/enable-thinkpad-fan-control.sh` from the repository, then reboot. The script adds the following module option without replacing existing configuration. If the driver is loaded from the initramfs, rebuild it before rebooting so it includes the new configuration.
 
 ```conf
 options thinkpad_acpi fan_control=1
