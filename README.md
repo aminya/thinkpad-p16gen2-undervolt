@@ -10,7 +10,23 @@ The result came with two important caveats: the CPU still reached 100 °C, and c
 
 The machine is a Lenovo ThinkPad P16 Gen 2, type/model `21FBS7RV00`, running CachyOS Linux x64. It has an Intel Core i9-13980HX with 8 P-cores and 16 E-cores (24 cores and 32 threads), an NVIDIA RTX 3500 Ada, and 64 GB of RAM. An earlier BIOS reading was `N3TET64W (2.00)`; I didn't confirm the version used for the final runs.
 
-My first change was to install [the PTM7950 pads I bought](https://www.amazon.ca/dp/B0CQ7F829H) on both the CPU and GPU. I haven't independently verified their authenticity. The first CPU run after installation scored 2,761 single-core and 19,932 multi-core, compared with 2,681 and 16,739 before the change. Separately, the first post-installation CUDA score was 159,901, up from 155,177 (+3.0%). Other settings varied between runs, so these comparisons don't isolate the effect of the pads.
+When I removed the heatsink, the stock thermal paste was a mess: the material on the CPU and its corresponding heatsink contact was spread unevenly, with a thick accumulation off to one side. The photos show what I found on both sides of the contact after separating the cooler.
+
+![Stock thermal paste on the exposed CPU and GPU](images/stock-paste-chips.jpg)
+
+*Before: the CPU and GPU with the original paste after the heatsink was removed.*
+
+![Stock thermal paste left on the removed heatsink](images/stock-paste-heatsink.jpg)
+
+*Before: the corresponding paste residue on the heatsink contact surfaces.*
+
+I replaced it with [the PTM7950 pads I bought](https://www.amazon.ca/dp/B0CQ7F829H) on both the CPU and GPU. I haven't independently verified their authenticity.
+
+![PTM7950 installed on the CPU and GPU before reassembly](images/ptm7950-installed.jpg)
+
+*After: PTM7950 on the CPU and GPU before reinstalling the heatsink.*
+
+The first CPU run after installation scored 2,761 single-core and 19,932 multi-core, compared with 2,681 and 16,739 before the change. Separately, the first post-installation CUDA score was 159,901, up from 155,177 (+3.0%). Other settings varied between runs, so these comparisons don't isolate the effect of the pads. The appearance after removing the cooler alone doesn't establish the quality of contact while it was installed.
 
 ## Geekbench 7 results
 
