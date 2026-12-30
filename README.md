@@ -48,7 +48,7 @@ I continued with changes to the platform profile, governor, voltage offset, and 
 | [1200584](https://browser.geekbench.com/v7/cpu/1200584) | 0 mV, balanced profile | 2005 | 17937 |
 | [1149749](https://browser.geekbench.com/v7/cpu/1149749) | Original, before PTM7950 | 2681 | 16739 |
 
-The best multi-core run scored **2,805 single-core**, compared with 2,681 originally and 2,792 in the evening's 0 mV comparison. In the earlier −40 mV run, multi-core Clang rose from 31,199 to 32,474 against that same 0 mV run. The highest single-core score, 2,823, came earlier with the performance governor. I am staying at −50 mV; completing these runs does not establish long-term stability.
+The best multi-core run scored **2,805 single-core**, compared with 2,681 originally and 2,792 in the evening's 0 mV comparison. In the earlier −40 mV run, multi-core Clang rose from 31,199 to 32,474 against that same 0 mV run. The highest single-core score, 2,823, came earlier with the performance governor. For now, I've settled on **−30 mV** as a balance between performance and stability; completing these runs does not establish long-term stability.
 
 ## Getting into the advanced BIOS
 
@@ -93,14 +93,14 @@ Under all-core stress I then saw roughly 3.3 GHz on P-cores and 2.8 GHz on E-cor
 
 <a id="bios-settings"></a>
 
-With normal clocks restored, I could experiment with the voltage offset. I applied every offset in BIOS: neither `intel-undervolt` nor `undervolt-go` could apply it from Linux, although they could read it back. A BIOS setting of −10 mV read as −9.77 mV on the core, and reverting to zero read as 0 mV. These were the final settings on my laptop:
+With normal clocks restored, I could experiment with the voltage offset. I applied every offset in BIOS: neither `intel-undervolt` nor `undervolt-go` could apply it from Linux, although they could read it back. A BIOS setting of −10 mV read as −9.77 mV on the core, and reverting to zero read as 0 mV. These are the settings I've settled on for now:
 
-| Menu | Setting | Final value on this laptop |
+| Menu | Setting | Current value on this laptop |
 |---|---|---|
 | OverClocking Performance Menu | Overclocking | Enabled |
 | Processor | Core Voltage Mode | Adaptive |
 | Processor | VF Configuration Scope | All-core |
-| Processor | P-core Voltage Offset | 50 |
+| Processor | P-core Voltage Offset | 30 |
 | Processor | Offset Prefix | − |
 | VR ICCMAX Current Override | IA ICC Max Override | 860 (215 A) |
 | VR ICCMAX Current Override | GT ICC Max Override | 120 (30 A) |
