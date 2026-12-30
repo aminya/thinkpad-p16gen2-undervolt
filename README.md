@@ -48,7 +48,7 @@ I continued with changes to the platform profile, governor, voltage offset, and 
 | [1200584](https://browser.geekbench.com/v7/cpu/1200584) | 0 mV, balanced profile | 2005 | 17937 |
 | [1149749](https://browser.geekbench.com/v7/cpu/1149749) | Original, before PTM7950 | 2681 | 16739 |
 
-The best multi-core run scored **2,805 single-core**, compared with 2,681 originally and 2,792 in the evening's 0 mV comparison. In the earlier −40 mV run, multi-core Clang rose from 31,199 to 32,474 against that same 0 mV run. The highest single-core score, 2,823, came earlier with the performance governor. For now, I've settled on **−30 mV** as a balance between performance and stability; completing these runs does not establish long-term stability.
+The best multi-core run scored **2,805 single-core**, compared with 2,681 originally and 2,792 in the evening's 0 mV comparison. In the earlier −40 mV run, multi-core Clang rose from 31,199 to 32,474 against that same 0 mV run. The highest single-core score, 2,823, came earlier with the performance governor. I've settled on **−30 mV** as a balance between performance and stability, and it has been stable in my use over time.
 
 ## Getting into the advanced BIOS
 
