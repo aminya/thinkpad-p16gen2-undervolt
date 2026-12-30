@@ -105,7 +105,7 @@ With normal clocks restored, I could experiment with the voltage offset. I appli
 | VR ICCMAX Current Override | IA ICC Max Override | 860 (215 A) |
 | VR ICCMAX Current Override | GT ICC Max Override | 120 (30 A) |
 
-I disabled Undervolt Protection earlier and re-enabled it for BIOS experimentation. I didn't record the final switch state. Disabling it reduces protection against runtime voltage changes. [Intel explains the security implications and firmware dependencies](https://www.intel.com/content/www/us/en/support/articles/000094219/processors/processor-utilities-and-programs.html).
+I disabled Undervolt Protection earlier and re-enabled it for BIOS experimentation. Disabling it reduces protection against runtime voltage changes. [Intel explains the security implications and firmware dependencies](https://www.intel.com/content/www/us/en/support/articles/000094219/processors/processor-utilities-and-programs.html).
 
 Firmware Configuration ended at **Test**, apparently the default in the [P16 Gen 2 setup dump discussed on Win-Raid](https://winraid.level1techs.com/t/request-lenovo-p16-g2-unlock-mod/98937). I would leave this setting alone.
 
