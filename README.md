@@ -50,6 +50,8 @@ I continued with changes to the platform profile, governor, voltage offset, and 
 
 The best multi-core run scored **2,805 single-core**, compared with 2,681 originally and 2,792 in the evening's 0 mV comparison. In the earlier −40 mV run, multi-core Clang rose from 31,199 to 32,474 against that same 0 mV run. The highest single-core score, 2,823, came earlier with the performance governor. I've settled on **−30 mV** as a balance between performance and stability, and it has been stable in my use over time.
 
+An undervolt that's too aggressive can cause the operating system to freeze under load. After changing the offset, run an OSC stability test for 5–10 minutes as an initial check; a short test alone cannot establish stability under every workload.
+
 ## Getting into the advanced BIOS
 
 The voltage settings I used were in the advanced BIOS menu. I followed the USB approach described below for this P16 Gen 2; firmware revisions can behave differently.
